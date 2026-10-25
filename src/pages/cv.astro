@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, experience, education, skills } from '../data/profile';
+---
+
+<Base
+  title="Curriculum vitae"
+  description="Esdras Schönevald — Lead Software Engineer. Experience, education and technical skills."
+  path="/cv"
+>
+  <section class="section">
+    <div class="wrap">
+      <header class="cv-head">
+        <p class="section-num">Curriculum vitae</p>
+        <h1>{profile.name}</h1>
+        <p class="lede">{profile.role} — {profile.location}</p>
+
+        <div class="cv-contact">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={profile.links.linkedin} rel="me noopener">linkedin.com/in/esdras-schonevald</a>
+          <a href={profile.links.github} rel="me noopener">github.com/esdras-schonevald</a>
+          <a href={profile.links.phprise} rel="noopener">phprise.org</a>
+        </div>
+      </header>
+
+      <div class="cv-section">
+        <h2>Profile</h2>
+        <p class="prose">
+          Lead Software Engineer with two decades in PHP and distributed systems.
+          I design and protect domain architecture, lead teams through technical
+          decisions, and turn legacy platforms into systems that can be changed safely.
+          Maintainer of PHPRise, creator of The OTAKU Manifesto.
+        </p>
+      </div>
+
+      <div class="cv-section">
+        <h2>Experience</h2>
+        {experience.map((job) => (
+          <div class="cv-item">
+            <span class="cv-item__when">{job.when}</span>
+            <div>
+              <h3>{job.role}</h3>
+              <p class="cv-item__org">{job.org}</p>
+              <ul>
+                {job.bullets.map((bullet) => <li>{bullet}</li>)}
+              </ul>
+              <p class="timeline__stack">{job.stack}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="cv-section">
+        <h2>Education</h2>
+        {education.map((item) => (
+          <div class="cv-item">
+            <span class="cv-item__when">{item.when}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p class="cv-item__org">{item.org}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="cv-section">
+        <h2>Technical skills</h2>
+        {skills.map((group) => (
+          <div style="margin-bottom: 1.1rem">
+            <p class="small mono" style="margin-bottom: 0.45rem">{group.group}</p>
+            <div class="skills">
+              {group.items.map((item) => <span>{item}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="cv-section">
+        <h2>Open source</h2>
+        <p class="prose">
+          <strong>PHPRise</strong> — open source foundation for PHP organized as atoms,
+          assemblies and applications. <a href={profile.links.phprise}>phprise.org</a>.
+        </p>
+        <p class="prose">
+          <strong>The OTAKU Manifesto</strong> — five pillars and three repository shapes
+          that govern the design of every PHPRise project.
+          <a href={profile.links.manifesto}>Read it</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

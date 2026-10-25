@@ -1,0 +1,106 @@
+---
+import '../styles/main.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+}
+
+const { title, description, path } = Astro.props;
+
+const rawPath = path ?? Astro.url.pathname;
+const normalizedPath = rawPath === '/' ? '/' : rawPath.replace(/\/?$/, '/');
+const canonical = new URL(normalizedPath, Astro.site);
+const fullTitle = rawPath === '/' ? title : `${title} — Esdras Schönevald`;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.fullName,
+  alternateName: profile.name,
+  jobTitle: profile.role,
+  email: `mailto:${profile.email}`,
+  url: 'https://esdras.me',
+  sameAs: [profile.links.github, profile.links.linkedin],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Osasco',
+    addressRegion: 'SP',
+    addressCountry: 'BR',
+  },
+  knowsAbout: [
+    'Software Architecture',
+    'Domain-Driven Design',
+    'Clean Architecture',
+    'PHP',
+    'Symfony',
+    'API Platform',
+    'PostgreSQL',
+    'Cloud Infrastructure',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1214" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} is:inline />
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top">
+      <div class="wrap top__inner">
+        <a class="sig" href="/">
+          <span class="sig__mark" aria-hidden="true">ES</span>
+          <span>esdras.me</span>
+        </a>
+
+        <nav aria-label="Main">
+          <a href="/#work">Work</a>
+          <a href="/#experience">Experience</a>
+          <a href="/#open-source">Open source</a>
+          <a href="/#inspirations">Inspirations</a>
+          <a href="/cv">CV</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot__inner">
+        <span>© {new Date().getFullYear()} {profile.name} · built as static files</span>
+        <span>
+          <a href={profile.links.github} rel="me noopener">GitHub</a> ·
+          <a href={profile.links.linkedin} rel="me noopener">LinkedIn</a> ·
+          <a href={`mailto:${profile.email}`}>Email</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

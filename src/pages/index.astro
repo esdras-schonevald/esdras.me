@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, focus, principles, experience, inspirations } from '../data/profile';
+---
+
+<Base
+  title="Esdras Schönevald — Lead Software Engineer"
+  description="Lead Software Engineer in São Paulo. I design PHP systems that outlive their frameworks: payments, identity, architecture and technical leadership. Maintainer of PHPRise, creator of The OTAKU Manifesto."
+  path="/"
+>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="hero__role">{profile.role} · {profile.location}</p>
+        <h1>{profile.name}</h1>
+        <p class="hero__lead">{profile.positioning}</p>
+
+        <ul class="links">
+          <li><a class="is-primary" href={`mailto:${profile.email}`}>Email me</a></li>
+          <li><a href="/cv">Curriculum vitae</a></li>
+          <li><a href={profile.links.github} rel="me noopener">GitHub ↗</a></li>
+          <li><a href={profile.links.linkedin} rel="me noopener">LinkedIn ↗</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="now">
+          <strong>Currently</strong>
+          {profile.currently.role} at {profile.currently.org}, since {profile.currently.since}.
+        </p>
+        <p class="small" style="margin-top: 1rem">
+          PHP · Symfony · API Platform · PostgreSQL · Redis · AWS
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num">01 — Work</p>
+        <h2>What I actually do</h2>
+        <p class="lede">
+          Two decades of building and repairing systems where correctness matters:
+          money moving between accounts, identity proving who someone is, and teams
+          keeping a codebase worth working in.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        {focus.map((item) => (
+          <article class="focus">
+            <span class="focus__tag">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num">02 — Experience</p>
+        <h2>A straight line through hard systems</h2>
+      </div>
+
+      <ol class="timeline">
+        {experience.map((job) => (
+          <li>
+            <span class="timeline__when">{job.when}</span>
+            <div>
+              <h3 class="timeline__role">{job.role}</h3>
+              <p class="timeline__org">{job.org}</p>
+              <ul class="timeline__body">
+                {job.bullets.map((bullet) => <li>{bullet}</li>)}
+              </ul>
+              <p class="timeline__stack">{job.stack}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--line" id="open-source">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num">03 — Open source</p>
+        <h2>PHPRise and The OTAKU Manifesto</h2>
+      </div>
+
+      <div class="oss">
+        <div class="prose">
+          <p class="lede">
+            I maintain <a href={profile.links.phprise}>PHPRise</a>, an open source
+            foundation for PHP built from small, replaceable parts — and I wrote
+            <a href={profile.links.manifesto}>The OTAKU Manifesto</a>, the set of
+            constraints that governs it.
+          </p>
+
+          <p>
+            The manifesto is not a style guide. It is a test a piece of code must pass
+            before it is allowed to exist: five pillars that decide how a system is
+            protected, and three repository shapes — atom, assembly, application — that
+            every package must fit, with no fourth option and no hybrid.
+          </p>
+
+          <p>
+            It exists because I kept meeting the same failure: frameworks that are
+            excellent until you need to replace one piece, and then demand you replace
+            all of them. PHPRise is the opposite bet — architecture made of parts small
+            enough to understand in one sitting and replace without permission.
+          </p>
+
+          <ul class="links">
+            <li><a href={profile.links.phprise}>phprise.org</a></li>
+            <li><a href={profile.links.manifesto}>The manifesto</a></li>
+            <li><a href={profile.links.phpriseOrg} rel="noopener">GitHub organization ↗</a></li>
+            <li><a href={profile.links.openWarden} rel="noopener">open-warden ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="mono" style="font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin-bottom: 1.1rem;">
+            How I work
+          </h3>
+          <ol class="principles">
+            {principles.map((item) => (
+              <li>
+                <strong>{item.title}.</strong> {item.body}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="inspirations">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num">04 — Inspirations</p>
+        <h2>Standing on specific shoulders</h2>
+        <p class="lede">
+          The people whose work taught me how to think about software. Not a reading
+          list for show — the actual sources I return to when a decision is hard.
+        </p>
+      </div>
+
+      {inspirations.map((group) => (
+        <div class="insp-group">
+          <h3>{group.group}</h3>
+          <ul class="names">
+            {group.names.map((name) => <li>{name}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--line" id="contact">
+    <div class="wrap contact">
+      <div>
+        <p class="section-num">05 — Contact</p>
+        <h2>Let's talk about the hard part</h2>
+        <p class="lede">
+          Architecture reviews, technical leadership, legacy systems that need a plan
+          instead of a rewrite. I answer email faster than any other channel.
+        </p>
+      </div>
+
+      <ul class="links" style="margin-top: 0">
+        <li><a class="is-primary" href={`mailto:${profile.email}`}>{profile.email}</a></li>
+        <li><a href={profile.links.linkedin} rel="me noopener">LinkedIn ↗</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
