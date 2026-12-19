@@ -38,3 +38,7 @@ Zone-level configuration:
 The site publishes the professional record only: name, role, location, email and
 public profiles. Street address and phone number from the source CV are **not**
 published.
+
+## License
+
+GPL-3.0. See [LICENSE](LICENSE).
