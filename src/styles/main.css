@@ -409,15 +409,101 @@ code { background: var(--code-bg); padding: 0.12em 0.35em; border-radius: 2px; }
 
 /* --- open source ---------------------------------------------------------- */
 
-.oss {
+.oss-sections {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: start;
+  gap: 1.25rem;
 }
 
-@media (max-width: 820px) {
-  .oss { grid-template-columns: 1fr; }
+.oss-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.6fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: start;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--line-strong);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--bg-soft) 45%, var(--bg));
+}
+
+.oss-card--featured {
+  border-top-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 75%, var(--bg));
+}
+
+.oss-card__tag {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.55rem;
+}
+
+.oss-card__head h3 {
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  margin: 0;
+}
+
+.oss-card__body p {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.oss-card__body .lede {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: var(--ink-soft);
+}
+
+.oss-card__body > :last-child { margin-bottom: 0; }
+
+.now-note {
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px dashed var(--line-strong);
+  border-radius: 3px;
+  background: var(--bg-soft);
+}
+
+.now-note__label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0 0 0.45rem;
+}
+
+.now-note h3 {
+  font-size: 1.25rem;
+  margin: 0 0 0.9rem;
+}
+
+.now-note > p:not(.now-note__label) {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.now-note__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem 1.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.now-note__list li {
+  border-top: 1px solid var(--line);
+  padding-top: 0.65rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.now-note__list strong { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .oss-card { grid-template-columns: 1fr; gap: 0.75rem; }
 }
 
 .principles {
@@ -447,6 +533,12 @@ code { background: var(--code-bg); padding: 0.12em 0.35em; border-radius: 2px; }
 }
 
 .principles strong { color: var(--ink); }
+
+.principles--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0 2.5rem;
+}
 
 /* --- inspirations --------------------------------------------------------- */
 

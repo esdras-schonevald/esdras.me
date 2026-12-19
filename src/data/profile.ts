@@ -9,7 +9,7 @@ export const profile = {
     linkedin: 'https://linkedin.com/in/esdras-schonevald',
     phprise: 'https://phprise.org',
     phpriseOrg: 'https://github.com/phprise-foundation',
-    manifesto: 'https://phprise.org/manifesto/',
+    manifesto: 'https://otakumanifesto.org/manifesto/',
     openWarden: 'https://github.com/esdras-schonevald/open-warden',
   },
   positioning:
